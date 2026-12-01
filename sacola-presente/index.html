@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Protótipo · Sacola para presente</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===================== Tela 0 · Instruções ===================== -->
+  <main id="tela-instrucoes" class="tela tela--instrucoes" data-tela="instrucoes">
+    <div class="instrucoes">
+      <p class="instrucoes__selo">Teste de usabilidade</p>
+      <h1 class="instrucoes__titulo">Antes de começar</h1>
+
+      <p class="instrucoes__texto">
+        Obrigado por participar! Você vai usar um protótipo de uma loja on-line.
+        Não estamos avaliando você, e sim o site — não existe resposta certa ou errada.
+      </p>
+
+      <section class="instrucoes__bloco">
+        <h2 class="instrucoes__subtitulo">Cenário</h2>
+        <p class="instrucoes__texto">
+          Você está comprando um par de tênis para dar de presente de aniversário a um amigo.
+          Os produtos já estão no seu carrinho.
+        </p>
+      </section>
+
+      <section class="instrucoes__bloco">
+        <h2 class="instrucoes__subtitulo">Sua tarefa</h2>
+        <p class="instrucoes__texto">
+          Você quer que o presente chegue com uma embalagem adequada para entregar ao seu amigo.
+          Faça o que for necessário no carrinho. Quando achar que terminou, avise a pessoa que está conduzindo o teste.
+        </p>
+      </section>
+
+      <section class="instrucoes__bloco">
+        <h2 class="instrucoes__subtitulo">Lembre-se</h2>
+        <ul class="instrucoes__lista">
+          <li>Este é um protótipo: nem tudo na tela funciona.</li>
+          <li>Pense em voz alta — conte o que está vendo, procurando e esperando.</li>
+          <li>Nenhuma compra é feita de verdade.</li>
+        </ul>
+      </section>
+
+      <button type="button" class="botao botao--primario botao--grande instrucoes__botao" data-acao="comecar">
+        Começar
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================== Tela 1 e 3 · Carrinho ===================== -->
+  <main id="tela-carrinho" class="tela" data-tela="carrinho" hidden></main>
+
+  <!-- ===================== Fim do teste ===================== -->
+  <main id="tela-fim" class="tela tela--instrucoes" data-tela="fim" hidden>
+    <div class="instrucoes instrucoes--centro">
+      <h1 class="instrucoes__titulo">Fim da tarefa</h1>
+      <p class="instrucoes__texto">Obrigado! Avise a pessoa que está conduzindo o teste.</p>
+      <button type="button" class="botao botao--secundario instrucoes__reiniciar" data-acao="reiniciar">
+        Reiniciar protótipo
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================== Tela 2 · Modal sacola para presente ===================== -->
+  <div class="modal" id="modal-sacola" hidden>
+    <div class="modal__fundo" data-acao="fechar-modal"></div>
+    <div class="modal__painel" role="dialog" aria-modal="true" aria-labelledby="modal-sacola-titulo">
+      <header class="modal__cabecalho">
+        <h2 id="modal-sacola-titulo" class="modal__titulo">Sacola para presente</h2>
+        <button type="button" class="botao-icone" data-acao="fechar-modal" aria-label="Fechar">
+          <img src="assets/icon-fechar.svg" width="24" height="24" alt="" />
+        </button>
+      </header>
+
+      <div class="modal__conteudo">
+        <div class="galeria" aria-roledescription="carrossel" aria-label="Fotos da sacola para presente">
+          <div class="galeria__trilho" id="galeria-trilho"></div>
+          <div class="galeria__progresso" aria-hidden="true"><span id="galeria-indicador"></span></div>
+        </div>
+
+        <h3 class="modal__subtitulo">Escolha o tamanho</h3>
+
+        <div class="alerta-info">
+          <img src="assets/icon-alerta.svg" width="24" height="24" alt="" />
+          <p>
+            <strong>Atenção! O produto não é enviado dentro da sacola.</strong>
+            A sacola acompanha o pedido para você embalar.
+          </p>
+        </div>
+
+        <fieldset class="tamanhos">
+          <legend class="sr-only">Tamanho da sacola</legend>
+          <div id="lista-tamanhos" class="tamanhos__lista"></div>
+          <p class="tamanhos__erro" id="erro-tamanho" role="alert" hidden>Escolha um tamanho para continuar.</p>
+        </fieldset>
+
+        <button type="button" class="botao botao--primario botao--medio" data-acao="adicionar-sacola">
+          Adicionar ao carrinho
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== Snackbar ===================== -->
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite" hidden>
+    <p class="snackbar__texto">Sacola para presente adicionada ao carrinho</p>
+    <button type="button" class="snackbar__fechar" data-acao="fechar-snackbar" aria-label="Fechar aviso">
+      <img src="assets/icon-fechar-snackbar.svg" width="24" height="24" alt="" />
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
