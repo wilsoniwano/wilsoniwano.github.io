@@ -187,6 +187,21 @@
     );
   }
 
+  /* Banner opcional depois dos itens (Figma 3873:5631); some quando a sacola já foi adicionada. */
+  function htmlBannerSacola() {
+    return (
+      '<button type="button" class="banner-sacola" data-acao="abrir-modal" data-origem="banner">' +
+        '<span class="banner-sacola__foto"><img src="assets/banner-sacola.png" alt="" /></span>' +
+        '<span class="banner-sacola__textos">' +
+          '<span class="banner-sacola__selo">Opcional</span>' +
+          '<span class="banner-sacola__titulo">Sacola para presente</span>' +
+          '<span class="banner-sacola__acao">Escolher modelo</span>' +
+        '</span>' +
+        '<img class="banner-sacola__seta" src="assets/icon-chevron-direita.svg" width="24" height="24" alt="" />' +
+      '</button>'
+    );
+  }
+
   /* sacola: null no carrinho inicial; 'G' | 'M' | 'P' na última tela */
   function renderizarCarrinho(sacola) {
     var interativo = !sacola;
@@ -223,6 +238,7 @@
           htmlItemProduto(PRODUTOS.camiseta, interativo) +
           (sacola ? htmlItemSacola(sacola) : '') +
         '</div>' +
+        (interativo ? htmlBannerSacola() : '') +
         '<section class="secao">' +
           '<h2 class="secao__titulo">Prazo de entrega</h2>' +
           '<div class="campo"><span class="campo__placeholder">00000-000</span><span class="botao botao--pequeno inerte">Calcular</span></div>' +
@@ -301,7 +317,7 @@
     irParaFoto(0, false);
     requestAnimationFrame(function () { irParaFoto(0, false); ultimaFotoRegistrada = 0; });
     $('.botao-icone', modal).focus();
-    registrar('abriu_modal');
+    registrar('abriu_modal', { origem: (origem && origem.dataset.origem) || 'link-produto' });
   }
 
   function fecharModal(motivo) {
