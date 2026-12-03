@@ -35,19 +35,19 @@
       id: 'G',
       nome: 'Sacola G',
       preco: 'R$ 10,99',
-      descricao: 'Perfeita para 1 calçado, 1 bola, 1 mochila ou para vários itens menores. Medidas: 38 (A) × 43 (L) × 15 (P) cm. Material: Papel Offset 240 g.'
+      descricao: 'Ideal para 1 tênis ou itens de tamanho semelhante. Material: Papel Offset 240 g.'
     },
     {
       id: 'M',
       nome: 'Sacola M',
       preco: 'R$ 10,99',
-      descricao: 'Perfeita para 1 calça, 2 camisetas, 1 camiseta e 1 shorts, 1 moletom. Medidas: 34 (A) × 35 (L) × 15 (P) cm. Material: Papel Offset 240 g.'
+      descricao: 'Ideal para 2 camisetas ou itens de tamanho semelhante. Material: Papel Offset 240 g.'
     },
     {
       id: 'P',
       nome: 'Sacola P',
       preco: 'R$ 10,99',
-      descricao: 'Perfeita para até 3 pares de meia, 1 camiseta, 1 boné ou vários acessórios menores. Medidas: 27 (A) × 29 (L) × 12 (P) cm. Material: Papel Offset 240 g.'
+      descricao: 'Ideal para 1 boné ou itens de tamanho semelhante. Material: Papel Offset 240 g.'
     }
   ];
 
@@ -82,15 +82,6 @@
   /* ---------------------------------------------------------------- */
   /* Carrinho                                                          */
   /* ---------------------------------------------------------------- */
-  function htmlLinkSacola(ativo) {
-    var conteudo =
-      '<img src="assets/icon-gift.svg" width="18" height="18" alt="" />' +
-      '<span>Adicionar sacola para presente</span>';
-    return ativo
-      ? '<button type="button" class="link-sacola" data-acao="abrir-modal">' + conteudo + '</button>'
-      : '<div class="link-sacola link-sacola--inerte">' + conteudo + '</div>';
-  }
-
   function htmlQuantidade() {
     return (
       '<div class="quantidade">' +
@@ -135,7 +126,7 @@
     comSacola: { produtos: 'R$ 1.510,97', pix: 'R$ 1.490,97', cartao: 'R$ 1.510,97' }
   };
 
-  function htmlItemProduto(produto, linkAtivo) {
+  function htmlItemProduto(produto) {
     return (
       '<article class="item">' +
         '<div class="item__coluna-imagem">' +
@@ -146,7 +137,6 @@
           '<p class="item__nome">' + produto.nome + '</p>' +
           '<div class="item__atributos"><p>Cor: ' + produto.cor + '</p><p>Tamanho: ' + produto.tamanho + '</p></div>' +
           produto.precos +
-          htmlLinkSacola(linkAtivo) +
         '</div>' +
       '</article>'
     );
@@ -187,19 +177,18 @@
     );
   }
 
-  /* Banner opcional depois dos itens (Figma 3873:5631); some quando a sacola já foi adicionada. */
-  function htmlBannerSacola() {
-    return (
-      '<button type="button" class="banner-sacola" data-acao="abrir-modal" data-origem="banner">' +
-        '<span class="banner-sacola__foto"><img src="assets/banner-sacola.png" alt="" /></span>' +
-        '<span class="banner-sacola__textos">' +
-          '<span class="banner-sacola__selo">Opcional</span>' +
-          '<span class="banner-sacola__titulo">Sacola para presente</span>' +
-          '<span class="banner-sacola__acao">Escolher modelo</span>' +
-        '</span>' +
-        '<img class="banner-sacola__seta" src="assets/icon-chevron-direita.svg" width="24" height="24" alt="" />' +
-      '</button>'
-    );
+  /* Banner depois dos itens (Figma 3873:5631): única entrada para a sacola. Inerte na tela final. */
+  function htmlBannerSacola(ativo) {
+    var conteudo =
+      '<span class="banner-sacola__foto"><img src="assets/banner-sacola.png" alt="" /></span>' +
+      '<span class="banner-sacola__textos">' +
+        '<span class="banner-sacola__titulo">Adicionar sacola para presente</span>' +
+        '<span class="banner-sacola__descricao">Enviamos a sacola para você embalar</span>' +
+      '</span>' +
+      '<img class="banner-sacola__seta" src="assets/icon-chevron-direita.svg" width="24" height="24" alt="" />';
+    return ativo
+      ? '<button type="button" class="banner-sacola" data-acao="abrir-modal">' + conteudo + '</button>'
+      : '<div class="banner-sacola banner-sacola--inerte">' + conteudo + '</div>';
   }
 
   /* sacola: null no carrinho inicial; 'G' | 'M' | 'P' na última tela */
@@ -234,11 +223,11 @@
           '<img src="assets/icon-fechar-alerta.svg" width="16" height="16" alt="" />' +
         '</div>' +
         '<div class="itens">' +
-          htmlItemProduto(PRODUTOS.tenis, interativo) +
-          htmlItemProduto(PRODUTOS.camiseta, interativo) +
+          htmlItemProduto(PRODUTOS.tenis) +
+          htmlItemProduto(PRODUTOS.camiseta) +
           (sacola ? htmlItemSacola(sacola) : '') +
         '</div>' +
-        (interativo ? htmlBannerSacola() : '') +
+        htmlBannerSacola(interativo) +
         '<section class="secao">' +
           '<h2 class="secao__titulo">Prazo de entrega</h2>' +
           '<div class="campo"><span class="campo__placeholder">00000-000</span><span class="botao botao--pequeno inerte">Calcular</span></div>' +
@@ -317,7 +306,7 @@
     irParaFoto(0, false);
     requestAnimationFrame(function () { irParaFoto(0, false); ultimaFotoRegistrada = 0; });
     $('.botao-icone', modal).focus();
-    registrar('abriu_modal', { origem: (origem && origem.dataset.origem) || 'link-produto' });
+    registrar('abriu_modal');
   }
 
   function fecharModal(motivo) {

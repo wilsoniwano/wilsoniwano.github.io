@@ -83,6 +83,12 @@
 
         <h3 class="modal__subtitulo">Escolha o tamanho</h3>
 
+        <fieldset class="tamanhos">
+          <legend class="sr-only">Tamanho da sacola</legend>
+          <div id="lista-tamanhos" class="tamanhos__lista"></div>
+          <p class="tamanhos__erro" id="erro-tamanho" role="alert" hidden>Escolha um tamanho para continuar.</p>
+        </fieldset>
+
         <div class="alerta-info">
           <img src="assets/icon-alerta.svg" width="24" height="24" alt="" />
           <p>
@@ -90,12 +96,6 @@
             A sacola acompanha o pedido para você embalar.
           </p>
         </div>
-
-        <fieldset class="tamanhos">
-          <legend class="sr-only">Tamanho da sacola</legend>
-          <div id="lista-tamanhos" class="tamanhos__lista"></div>
-          <p class="tamanhos__erro" id="erro-tamanho" role="alert" hidden>Escolha um tamanho para continuar.</p>
-        </fieldset>
 
         <button type="button" class="botao botao--primario botao--medio" data-acao="adicionar-sacola">
           Adicionar ao carrinho
