@@ -19,6 +19,10 @@ e desktop a partir de 1024px, travado em 1024px de largura e centralizado em tel
      fileiras de 4 (72px). Só a **azul** (a 4ª) tem a etiqueta verde e é elegível ao cupom. A PDP abre na laranja, sem cupom: o
      componente do cupom só aparece quando a pessoa escolhe a azul. O teste mede se a pessoa
      identifica a etiqueta nas miniaturas.
+     Trocar a cor simula o carregamento de outra página: um overlay branco com o texto
+     "Carregando..." cobre a tela por 0,7s e a PDP volta no topo da página. No mobile, o carrossel volta ao
+     início, rolando só o necessário para a cor escolhida aparecer. Cliques durante o carregamento
+     são ignorados.
    - **Etiqueta verde** da miniatura azul: só visual, sem dica. Clicar nela escolhe a cor azul.
    - **Tamanhos**: escolhe um tamanho disponível (42 e 44 estão esgotados).
    - **Adicionar ao carrinho**: sem tamanho, mostra o erro "Selecione um tamanho"; com tamanho, vai
@@ -64,8 +68,11 @@ Escolhas já feitas para este protótipo, que valem mesmo se o Figma disser outr
 
 - Tamanhos: o Figma tem "38, 37, 40, 41 / 42 (esgotado), 43, 43 (esgotado), 45 / 46". Usamos
   37, 38, 40, 41, 42 (esgotado), 43, 44 (esgotado), 45, 46, para corrigir a ordem e o 43 duplicado.
+- Trocar a cor simula um recarregamento e volta a página para o topo (decidido em 04/12/2026). O
+  cupom marcado e o tamanho escolhido continuam iguais depois do recarregamento. Para mudar a
+  duração, altere `TEMPO_RECARREGAR` no `app.js`. O carregamento é um overlay com "Carregando...".
 - No mobile, as cores ficam num carrossel de uma fileira, e não em 2 fileiras de 3 (decidido em
-  04/12/2026). A posição do carrossel se mantém ao escolher uma cor.
+  04/12/2026). A posição do carrossel se mantém ao marcar o cupom ou escolher um tamanho.
 - Desktop travado em 1024px, com só uma miniatura na galeria (a da cor escolhida; as 5 do Figma eram a
   mesma foto repetida) e com as miniaturas das cores em 72px. A etiqueta continua com 18px, a 6px do canto (decidido em 04/12/2026).
 - 6 cores, só a azul com a etiqueta, e a PDP começa na laranja (decidido em 04/12/2026). Para trocar a

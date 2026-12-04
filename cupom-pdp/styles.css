@@ -144,6 +144,15 @@ u { text-underline-position: from-font; }
 /* Selo: ícone de 18px a 6px do topo e da direita. Só visual: o clique passa para a miniatura */
 .cores__selo { position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; pointer-events: none; }
 
+/* ---------- Recarregamento simulado (troca de cor) ---------- */
+/* Overlay branco sobre a tela inteira com o texto "Carregando..." no centro */
+body.recarregando::after {
+  content: "Carregando..."; position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 16px; font-weight: 500; color: var(--preto);
+}
+
 /* ---------- Tamanhos (PDP/Size) ---------- */
 .tamanhos { display: flex; flex-direction: column; gap: 24px; }
 .tamanhos__cab { display: flex; gap: 8px; align-items: center; }

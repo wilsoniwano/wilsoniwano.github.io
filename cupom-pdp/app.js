@@ -211,6 +211,7 @@
   function renderizarPdp() {
     var c = cor();
     // Guarda a rolagem do carrossel de cores do mobile: a PDP é redesenhada a cada clique
+    // (na troca de cor, a página "recarrega" e o carrossel já foi limpo)
     var carrossel = $('[data-tela="pdp"] .pdp-m .cores');
     var rolagem = carrossel ? carrossel.scrollLeft : 0;
     var mobile = '' +
@@ -278,6 +279,32 @@
     };
   }
 
+  /* ---------- Recarregamento simulado da PDP (troca de cor) ---------- */
+  var TEMPO_RECARREGAR = 700; // ms
+  var recarregando = false;
+
+  function recarregarPdp() {
+    recarregando = true;
+    document.body.classList.add('recarregando');
+    window.setTimeout(function () {
+      $('[data-tela="pdp"]').innerHTML = '';
+      renderizarPdp();
+      window.scrollTo(0, 0);
+      mostrarCorNoCarrossel();
+      document.body.classList.remove('recarregando');
+      recarregando = false;
+    }, TEMPO_RECARREGAR);
+  }
+
+  // Carrossel do mobile: começa do início, rolando só o necessário para a cor escolhida ficar visível
+  function mostrarCorNoCarrossel() {
+    var carrossel = $('[data-tela="pdp"] .pdp-m .cores');
+    var item = carrossel && $('.cores__miniatura--sel', carrossel);
+    if (!item || !carrossel.clientWidth) return;
+    var fim = item.getBoundingClientRect().right - carrossel.getBoundingClientRect().left;
+    if (fim > carrossel.clientWidth) carrossel.scrollLeft = fim - carrossel.clientWidth + 4;
+  }
+
   /* ---------- Ações (data-acao) ---------- */
   var acoes = {
     comecar: function () {
@@ -292,12 +319,14 @@
       renderizarPdp();
       registrar(estado.cupomMarcado ? 'marcou_cupom' : 'desmarcou_cupom', { cor: estado.cor });
     },
+    // Trocar a cor simula o carregamento de outra página (como no site): um overlay "Carregando..."
+    // cobre a tela, e a PDP volta no topo com o carrossel mostrando a cor escolhida.
     cor: function (alvo) {
       var nova = alvo.getAttribute('data-cor');
       if (nova === estado.cor) return;
       estado.cor = nova;
-      renderizarPdp();
       registrar('escolheu_cor', { cor: nova, elegivel: cor().elegivel, cupom_marcado: estado.cupomMarcado });
+      recarregarPdp();
     },
     tamanho: function (alvo) {
       estado.tamanho = alvo.getAttribute('data-tamanho');
@@ -334,7 +363,7 @@
 
   document.addEventListener('click', function (e) {
     var alvo = e.target.closest('[data-acao]');
-    if (!alvo) return;
+    if (!alvo || recarregando) return;
     var acao = acoes[alvo.getAttribute('data-acao')];
     if (acao) acao(alvo);
   });
