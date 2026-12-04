@@ -10,7 +10,7 @@ e desktop a partir de 1024px, travado em 1024px de largura e centralizado em tel
 
 ## Fluxo
 
-1. **Instruções**: cenário e tarefa ("comprar no tamanho 41 pagando o menor preço possível").
+1. **Instruções**: cenário e tarefa ("comprar este tênis pagando o menor preço possível", sem citar tamanho).
 2. **PDP**: o que funciona:
    - **Checkbox do cupom** ("Aplicar cupom ULTIMAS30"): marca e desmarca. Marcado mostra
      "Cupom ULTIMAS30 aplicado" e "R$ 778,04 no Pix com ULTIMAS30".
@@ -78,6 +78,8 @@ tarefa, a sessão ganha as tags `cupom_aplicado` (`sim`/`nao`), `cor` e `tamanho
 
 Escolhas já feitas para este protótipo, que valem mesmo se o Figma disser outra coisa:
 
+- A tarefa não cita tamanho (decidido em 04/12/2026): a pessoa escolhe qualquer um disponível.
+  O tamanho escolhido fica em `tamanho` no resumo da compra.
 - Tamanhos: o Figma tem "38, 37, 40, 41 / 42 (esgotado), 43, 43 (esgotado), 45 / 46". Usamos
   37, 38, 40, 41, 42 (esgotado), 43, 44 (esgotado), 45, 46, para corrigir a ordem e o 43 duplicado.
 - Trocar a cor simula um recarregamento e volta a página para o topo (decidido em 04/12/2026). O
