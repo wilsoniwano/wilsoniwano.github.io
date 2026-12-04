@@ -2,7 +2,8 @@
 
 Protótipo estático (HTML + CSS + JS, sem build) para teste de usabilidade **não assistido**: a pessoa
 faz o teste sozinha, sem moderação.
-Publicado em https://wilsoniwano.github.io/cupom-pdp/
+Publicado em https://wilsoniwano.github.io/teste-nike/ (endereço neutro, para não dar a dica do
+cupom; o antigo, `/cupom-pdp/`, redireciona para cá).
 
 Figma: arquivo "Consideração", seção "Teste a/b de aplicação de cupons na PDP" (nó `4684:20004`).
 Layout mobile até 1023px (o Figma tem 360px; entre 720 e 1023px o conteúdo fica centralizado em 720px)
@@ -78,6 +79,8 @@ tarefa, a sessão ganha as tags `cupom_aplicado` (`sim`/`nao`), `cor` e `tamanho
 
 Escolhas já feitas para este protótipo, que valem mesmo se o Figma disser outra coisa:
 
+- O endereço é `/teste-nike/`, e não `/cupom-pdp/`, para não dar a dica ao compartilhar o link
+  (decidido em 04/12/2026). A pasta `cupom-pdp/` da página ficou só com um redirecionamento.
 - O título da página é "Teste de usabilidade - Nike", sem citar o cupom, para não dar a dica ao
   compartilhar o link (decidido em 04/12/2026).
 - A tarefa não cita tamanho (decidido em 04/12/2026): a pessoa escolhe qualquer um disponível.
