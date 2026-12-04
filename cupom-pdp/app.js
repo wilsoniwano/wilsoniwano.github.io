@@ -210,6 +210,9 @@
 
   function renderizarPdp() {
     var c = cor();
+    // Guarda a rolagem do carrossel de cores do mobile: a PDP é redesenhada a cada clique
+    var carrossel = $('[data-tela="pdp"] .pdp-m .cores');
+    var rolagem = carrossel ? carrossel.scrollLeft : 0;
     var mobile = '' +
       '<div class="pdp-m">' +
         '<section class="pdp-m__info">' + blocoInfo() + blocoCupom() + '</section>' +
@@ -229,6 +232,8 @@
         '</div>' +
       '</div>';
     $('[data-tela="pdp"]').innerHTML = cabecalho() + mobile + desktop;
+    carrossel = $('[data-tela="pdp"] .pdp-m .cores');
+    if (carrossel) carrossel.scrollLeft = rolagem;
   }
 
   /* ---------- Carrinho (não existe no Figma: montado no padrão do site) ---------- */
@@ -277,6 +282,7 @@
   var acoes = {
     comecar: function () {
       estado = estadoInicial();
+      $('[data-tela="pdp"]').innerHTML = ''; // o carrossel de cores volta ao início
       renderizarPdp();
       mostrarTela('pdp');
       registrar('inicio');

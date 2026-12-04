@@ -14,9 +14,9 @@ e desktop a partir de 1024px, travado em 1024px de largura e centralizado em tel
 2. **PDP**: o que funciona:
    - **Checkbox do cupom** ("Aplicar cupom ULTIMAS30"): marca e desmarca. Marcado mostra
      "Cupom ULTIMAS30 aplicado" e "R$ 778,04 no Pix com ULTIMAS30".
-   - **Cores**: 6 miniaturas trocam a foto. No mobile são 2 fileiras de 3 (96px); no desktop,
-     fileiras de 4 (72px). Só a **azul** (4ª: início da 2ª fileira no mobile, fim da 1ª no desktop)
-     tem a etiqueta verde e é elegível ao cupom. A PDP abre na laranja, sem cupom: o
+   - **Cores**: 6 miniaturas trocam a foto. No mobile ficam num carrossel de uma fileira (96px), com
+     rolagem lateral (em 375px cabem 3 e um pedaço da 4ª; a partir de 720px cabem as 6); no desktop,
+     fileiras de 4 (72px). Só a **azul** (a 4ª) tem a etiqueta verde e é elegível ao cupom. A PDP abre na laranja, sem cupom: o
      componente do cupom só aparece quando a pessoa escolhe a azul. O teste mede se a pessoa
      identifica a etiqueta nas miniaturas.
    - **Etiqueta verde** da miniatura azul: só visual, sem dica. Clicar nela escolhe a cor azul.
@@ -64,6 +64,8 @@ Escolhas já feitas para este protótipo, que valem mesmo se o Figma disser outr
 
 - Tamanhos: o Figma tem "38, 37, 40, 41 / 42 (esgotado), 43, 43 (esgotado), 45 / 46". Usamos
   37, 38, 40, 41, 42 (esgotado), 43, 44 (esgotado), 45, 46, para corrigir a ordem e o 43 duplicado.
+- No mobile, as cores ficam num carrossel de uma fileira, e não em 2 fileiras de 3 (decidido em
+  04/12/2026). A posição do carrossel se mantém ao escolher uma cor.
 - Desktop travado em 1024px, com só uma miniatura na galeria (a da cor escolhida; as 5 do Figma eram a
   mesma foto repetida) e com as miniaturas das cores em 72px. A etiqueta continua com 18px, a 6px do canto (decidido em 04/12/2026).
 - 6 cores, só a azul com a etiqueta, e a PDP começa na laranja (decidido em 04/12/2026). Para trocar a
