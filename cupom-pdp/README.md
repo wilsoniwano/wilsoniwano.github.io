@@ -1,6 +1,7 @@
 # Protótipo · Cupom na PDP (responsivo)
 
-Protótipo estático (HTML + CSS + JS, sem build) para teste de usabilidade.
+Protótipo estático (HTML + CSS + JS, sem build) para teste de usabilidade **não assistido**: a pessoa
+faz o teste sozinha, sem moderação.
 Publicado em https://wilsoniwano.github.io/cupom-pdp/
 
 Figma: arquivo "Consideração", seção "Teste a/b de aplicação de cupons na PDP" (nó `4684:20004`).
@@ -36,7 +37,7 @@ python3 -m http.server 8765
 
 Abra `http://localhost:8765`.
 
-## Para a moderação
+## Para a análise
 
 Os eventos do teste ficam em `window.prototipoEventos` e no console do navegador, com os segundos
 desde "Começar":
@@ -75,6 +76,8 @@ Escolhas já feitas para este protótipo, que valem mesmo se o Figma disser outr
 - A etiqueta não tem dica (tooltip): ela é só visual, como no Figma (decidido em 04/12/2026).
 - Não estão no Figma e foram criados no padrão do site: o erro de tamanho, o
   tamanho selecionado (borda preta) e a tela do carrinho (sem campo de cupom).
+- Teste não assistido: sem "Pense em voz alta" e sem "avise a pessoa que está conduzindo o teste"
+  (decidido em 04/12/2026). A tela final diz "Obrigado! Você concluiu a tarefa."
 - Nomes das cores no carrinho (Laranja, Amarelo, Verde, Azul, Preto, Verde-limão) foram inventados.
 - O desktop mantém do Figma a migalha "Feminino › Roupas › Tops" e a descrição do top Nike Swoosh,
   que não combinam com o tênis.
