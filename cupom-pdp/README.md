@@ -13,9 +13,11 @@ e desktop a partir de 1024px. A fonte Helvetica Now é substituída por Helvetic
 2. **PDP**: o que funciona:
    - **Checkbox do cupom** ("Aplicar cupom ULTIMAS30"): marca e desmarca. Marcado mostra
      "Cupom ULTIMAS30 aplicado" e "R$ 778,04 no Pix com ULTIMAS30".
-   - **Cores**: as 3 miniaturas trocam a foto. Laranja e verde são elegíveis (etiqueta verde);
-     a amarela não é, e o cupom some da tela.
-   - **Etiqueta verde** das miniaturas: abre a dica "Cupom ULTIMAS30 válido nesta cor". Fecha
+   - **Cores**: 6 miniaturas (2 fileiras de 3) trocam a foto. Só a **azul** (4ª, início da 2ª
+     fileira) tem a etiqueta verde e é elegível ao cupom. A PDP abre na laranja, sem cupom: o
+     componente do cupom só aparece quando a pessoa escolhe a azul. O teste mede se a pessoa
+     identifica a etiqueta nas miniaturas.
+   - **Etiqueta verde** da miniatura azul: abre a dica "Cupom ULTIMAS30 válido nesta cor". Fecha
      clicando nela de novo, fora dela ou com Esc.
    - **Tamanhos**: escolhe um tamanho disponível (42 e 44 estão esgotados).
    - **Adicionar ao carrinho**: sem tamanho, mostra o erro "Selecione um tamanho"; com tamanho, vai
@@ -53,7 +55,8 @@ desde "Começar":
 
 O resumo da compra tem `cor`, `cor_elegivel`, `tamanho`, `cupom_marcado`, `cupom_aplicado` e
 `preco_pix`. Para a análise, o que importa é `cupom_aplicado` em `concluiu`: a pessoa pode ter marcado o
-cupom e depois escolhido a cor amarela, que não é elegível.
+cupom e depois trocado para outra cor, que não é elegível. Os eventos `escolheu_cor` mostram em que
+ordem a pessoa olhou as cores e quanto tempo levou até chegar na azul.
 
 ## Decisões
 
@@ -61,11 +64,15 @@ Escolhas já feitas para este protótipo, que valem mesmo se o Figma disser outr
 
 - Tamanhos: o Figma tem "38, 37, 40, 41 / 42 (esgotado), 43, 43 (esgotado), 45 / 46". Usamos
   37, 38, 40, 41, 42 (esgotado), 43, 44 (esgotado), 45, 46, para corrigir a ordem e o 43 duplicado.
-- O cupom marcado continua marcado ao trocar de cor: some na amarela e volta aplicado na laranja ou
-  na verde.
+- 6 cores, só a azul com a etiqueta, e a PDP começa na laranja (decidido em 04/12/2026). Para trocar a
+  cor com etiqueta, mude `elegivel` em `CORES`, no `app.js`.
+- Laranja, amarelo e verde vêm do Figma. Azul (059241-18), preto (059241-ID) e verde-limão
+  (059241-0L) são fotos da busca "vomero plus" do nike.com.br, a pedido do Wilson.
+- O cupom marcado continua marcado ao trocar de cor: some nas cores sem etiqueta e volta aplicado na
+  azul.
 - A foto grande da cor verde não existe no Figma: usamos a mesma imagem da miniatura.
 - Não estão no Figma e foram criados no padrão do site: a dica da etiqueta, o erro de tamanho, o
   tamanho selecionado (borda preta) e a tela do carrinho (sem campo de cupom).
-- Nomes das cores no carrinho (Laranja, Amarelo, Verde) foram inventados.
+- Nomes das cores no carrinho (Laranja, Amarelo, Verde, Azul, Preto, Verde-limão) foram inventados.
 - O desktop mantém do Figma a migalha "Feminino › Roupas › Tops" e a descrição do top Nike Swoosh,
   que não combinam com o tênis.

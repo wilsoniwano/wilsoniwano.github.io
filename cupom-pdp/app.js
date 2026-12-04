@@ -24,10 +24,15 @@
 
   /* Dados do produto (Figma) */
   var CUPOM = 'ULTIMAS30';
+  /* 6 cores, só uma com a etiqueta do cupom (elegivel: true). A PDP abre na primeira (sem etiqueta).
+     Laranja, amarelo e verde vêm do Figma; azul, preto e verde-limão vêm da busca do nike.com.br. */
   var CORES = [
-    { id: 'laranja', nome: 'Laranja', elegivel: true, foto: 'assets/produto-laranja.png', mini: 'assets/produto-laranja.png' },
+    { id: 'laranja', nome: 'Laranja', elegivel: false, foto: 'assets/produto-laranja.png', mini: 'assets/produto-laranja.png' },
     { id: 'amarelo', nome: 'Amarelo', elegivel: false, foto: 'assets/produto-amarelo.jpg', mini: 'assets/produto-amarelo-mini.png' },
-    { id: 'verde', nome: 'Verde', elegivel: true, foto: 'assets/produto-verde.png', mini: 'assets/produto-verde.png' }
+    { id: 'verde', nome: 'Verde', elegivel: false, foto: 'assets/produto-verde.png', mini: 'assets/produto-verde.png' },
+    { id: 'azul', nome: 'Azul', elegivel: true, foto: 'assets/produto-azul.jpg', mini: 'assets/produto-azul.jpg' },
+    { id: 'preto', nome: 'Preto', elegivel: false, foto: 'assets/produto-preto.jpg', mini: 'assets/produto-preto.jpg' },
+    { id: 'verde-limao', nome: 'Verde-limão', elegivel: false, foto: 'assets/produto-verde-limao.jpg', mini: 'assets/produto-verde-limao.jpg' }
   ];
   /* Ordem e indisponíveis corrigidos (o Figma tem "38, 37" e "43" duplicado): ver README. */
   var TAMANHOS = [

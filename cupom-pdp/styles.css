@@ -128,7 +128,7 @@ u { text-underline-position: from-font; }
 .cupom__legenda strong { font-weight: 500; }
 
 /* ---------- Cores (01.2 • Color Variation) ---------- */
-.cores { display: flex; gap: 4px; padding-left: 4px; }
+.cores { display: flex; flex-wrap: wrap; gap: 4px; padding-left: 4px; }
 .cores__item { position: relative; width: 96px; height: 96px; flex: none; }
 .cores__miniatura { display: block; width: 96px; height: 96px; border-radius: 4px; overflow: hidden; position: relative; }
 .cores__miniatura img { width: 100%; height: 100%; object-fit: cover; }
@@ -137,11 +137,14 @@ u { text-underline-position: from-font; }
 /* Selo: ícone de 18px a 6px do topo e da direita; área de toque maior, invisível */
 .cores__selo { position: absolute; top: -1px; right: -1px; width: 32px; height: 32px; display: flex; align-items: flex-start; justify-content: flex-end; padding: 7px 7px 0 0; }
 .dica {
-  position: absolute; z-index: 5; top: 30px; right: -8px; width: max-content; max-width: 200px;
+  position: absolute; z-index: 5; top: 104px; right: -8px; width: max-content; max-width: 200px;
   background: var(--preto); color: var(--branco); font-size: 12px; line-height: 1.5;
   padding: 8px 12px; border-radius: 4px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 }
 .dica::before { content: ""; position: absolute; top: -6px; right: 16px; border: 6px solid transparent; border-top: 0; border-bottom-color: var(--preto); }
+/* Miniaturas na 1ª coluna (3 por fileira): a dica abre para a direita, para não sair da tela */
+.cores__item:nth-child(3n+1) .dica { right: auto; left: 0; }
+.cores__item:nth-child(3n+1) .dica::before { right: auto; left: 74px; }
 
 /* ---------- Tamanhos (PDP/Size) ---------- */
 .tamanhos { display: flex; flex-direction: column; gap: 24px; }
