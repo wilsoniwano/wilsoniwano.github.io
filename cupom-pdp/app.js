@@ -20,6 +20,19 @@
     if (dados) evento.dados = dados;
     eventos.push(evento);
     console.info('[protótipo]', evento.segundos + 's', nome, dados || '');
+    enviarAoClarity(nome, dados);
+  }
+
+  // Manda o evento para o Clarity (filtro "Smart events" / "Custom tags" nas gravações).
+  // No fim da tarefa, marca a sessão com o resultado da compra.
+  function enviarAoClarity(nome, dados) {
+    if (typeof window.clarity !== 'function') return;
+    window.clarity('event', nome);
+    if (nome === 'concluiu' && dados) {
+      window.clarity('set', 'cupom_aplicado', dados.cupom_aplicado ? 'sim' : 'nao');
+      window.clarity('set', 'cor', dados.cor);
+      window.clarity('set', 'tamanho', String(dados.tamanho));
+    }
   }
 
   /* Dados do produto (Figma) */

@@ -62,6 +62,18 @@ O resumo da compra tem `cor`, `cor_elegivel`, `tamanho`, `cupom_marcado`, `cupom
 cupom e depois trocado para outra cor, que não é elegível. Os eventos `escolheu_cor` mostram em que
 ordem a pessoa olhou as cores e quanto tempo levou até chegar na azul.
 
+## Gravação (Microsoft Clarity)
+
+O protótipo grava as sessões no Microsoft Clarity (projeto `znxgxog5sj`), em
+https://clarity.microsoft.com. Cada evento da tabela acima também vai para o Clarity como evento
+personalizado, então dá para filtrar as gravações por ele (ex.: sessões com `concluiu`). No fim da
+tarefa, a sessão ganha as tags `cupom_aplicado` (`sim`/`nao`), `cor` e `tamanho`.
+
+- As gravações aparecem no painel cerca de 30 minutos a 2 horas depois da sessão.
+- Bloqueadores de anúncio podem impedir o Clarity de carregar; o protótipo funciona igual, só
+  não grava.
+- Quem reinicia o protótipo continua na mesma sessão do Clarity.
+
 ## Decisões
 
 Escolhas já feitas para este protótipo, que valem mesmo se o Figma disser outra coisa:
@@ -87,6 +99,8 @@ Escolhas já feitas para este protótipo, que valem mesmo se o Figma disser outr
   tamanho selecionado (borda preta) e a tela do carrinho (sem campo de cupom).
 - Teste não assistido: sem "Pense em voz alta" e sem "avise a pessoa que está conduzindo o teste"
   (decidido em 04/12/2026). A tela final diz "Obrigado! Você concluiu a tarefa."
+- O protótipo usa o Microsoft Clarity para gravar as sessões, a pedido do Wilson (04/12/2026). É a
+  única chamada externa.
 - Nomes das cores no carrinho (Laranja, Amarelo, Verde, Azul, Preto, Verde-limão) foram inventados.
 - O desktop mantém do Figma a migalha "Feminino › Roupas › Tops" e a descrição do top Nike Swoosh,
   que não combinam com o tênis.
