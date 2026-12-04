@@ -67,6 +67,7 @@ u { text-underline-position: from-font; }
 .instrucoes__titulo { font-family: var(--fonte-display); font-weight: 500; font-size: 32px; line-height: 1.1; }
 .instrucoes__subtitulo { font-family: var(--fonte-display); font-weight: 500; font-size: 20px; line-height: 1.2; margin-bottom: 8px; }
 .instrucoes__texto { font-size: 16px; color: var(--n8); }
+.instrucoes__texto strong { font-weight: 700; color: var(--preto); }
 .instrucoes__lista { padding-left: 20px; font-size: 16px; color: var(--n8); display: grid; gap: 4px; }
 .instrucoes__botao { margin-top: auto; }
 

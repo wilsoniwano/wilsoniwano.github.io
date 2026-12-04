@@ -11,7 +11,8 @@ e desktop a partir de 1024px, travado em 1024px de largura e centralizado em tel
 
 ## Fluxo
 
-1. **Instruções**: cenário e tarefa ("comprar este tênis pagando o menor preço possível", sem citar tamanho).
+1. **Instruções**: cenário e tarefa ("comprar o Tênis Nike Vomero Plus pagando o **menor preço possível**", com "menor preço possível"
+   em negrito, sem citar tamanho nem cupom).
 2. **PDP**: o que funciona:
    - **Checkbox do cupom** ("Aplicar cupom ULTIMAS30"): marca e desmarca. Marcado mostra
      "Cupom ULTIMAS30 aplicado" e "R$ 778,04 no Pix com ULTIMAS30".
