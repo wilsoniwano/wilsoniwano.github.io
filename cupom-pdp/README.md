@@ -78,6 +78,8 @@ tarefa, a sessão ganha as tags `cupom_aplicado` (`sim`/`nao`), `cor` e `tamanho
 
 Escolhas já feitas para este protótipo, que valem mesmo se o Figma disser outra coisa:
 
+- O título da página é "Teste de usabilidade - Nike", sem citar o cupom, para não dar a dica ao
+  compartilhar o link (decidido em 04/12/2026).
 - A tarefa não cita tamanho (decidido em 04/12/2026): a pessoa escolhe qualquer um disponível.
   O tamanho escolhido fica em `tamanho` no resumo da compra.
 - Tamanhos: o Figma tem "38, 37, 40, 41 / 42 (esgotado), 43, 43 (esgotado), 45 / 46". Usamos
