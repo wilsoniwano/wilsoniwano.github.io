@@ -5,7 +5,7 @@ Publicado em https://wilsoniwano.github.io/cupom-pdp/
 
 Figma: arquivo "Consideração", seção "Teste a/b de aplicação de cupons na PDP" (nó `4684:20004`).
 Layout mobile até 1023px (o Figma tem 360px; entre 720 e 1023px o conteúdo fica centralizado em 720px)
-e desktop a partir de 1024px. A fonte Helvetica Now é substituída por Helvetica Neue/Arial.
+e desktop a partir de 1024px, travado em 1024px de largura e centralizado em telas maiores. A fonte Helvetica Now é substituída por Helvetica Neue/Arial.
 
 ## Fluxo
 
@@ -13,12 +13,12 @@ e desktop a partir de 1024px. A fonte Helvetica Now é substituída por Helvetic
 2. **PDP**: o que funciona:
    - **Checkbox do cupom** ("Aplicar cupom ULTIMAS30"): marca e desmarca. Marcado mostra
      "Cupom ULTIMAS30 aplicado" e "R$ 778,04 no Pix com ULTIMAS30".
-   - **Cores**: 6 miniaturas (2 fileiras de 3) trocam a foto. Só a **azul** (4ª, início da 2ª
-     fileira) tem a etiqueta verde e é elegível ao cupom. A PDP abre na laranja, sem cupom: o
+   - **Cores**: 6 miniaturas trocam a foto. No mobile são 2 fileiras de 3 (96px); no desktop,
+     fileiras de 4 (72px). Só a **azul** (4ª: início da 2ª fileira no mobile, fim da 1ª no desktop)
+     tem a etiqueta verde e é elegível ao cupom. A PDP abre na laranja, sem cupom: o
      componente do cupom só aparece quando a pessoa escolhe a azul. O teste mede se a pessoa
      identifica a etiqueta nas miniaturas.
-   - **Etiqueta verde** da miniatura azul: abre a dica "Cupom ULTIMAS30 válido nesta cor". Fecha
-     clicando nela de novo, fora dela ou com Esc.
+   - **Etiqueta verde** da miniatura azul: só visual, sem dica. Clicar nela escolhe a cor azul.
    - **Tamanhos**: escolhe um tamanho disponível (42 e 44 estão esgotados).
    - **Adicionar ao carrinho**: sem tamanho, mostra o erro "Selecione um tamanho"; com tamanho, vai
      para o carrinho.
@@ -46,7 +46,6 @@ desde "Começar":
 | `inicio` | clicou em Começar |
 | `marcou_cupom` / `desmarcou_cupom` | clicou no checkbox do cupom (`cor`) |
 | `escolheu_cor` | trocou a cor (`cor`, `elegivel`, `cupom_marcado`) |
-| `abriu_dica_etiqueta` | abriu a dica da etiqueta verde (`cor`) |
 | `escolheu_tamanho` | escolheu um tamanho (`tamanho`) |
 | `tentou_adicionar_sem_tamanho` | clicou em Adicionar ao carrinho sem tamanho |
 | `adicionou_ao_carrinho` | foi para o carrinho (resumo da compra) |
@@ -64,6 +63,8 @@ Escolhas já feitas para este protótipo, que valem mesmo se o Figma disser outr
 
 - Tamanhos: o Figma tem "38, 37, 40, 41 / 42 (esgotado), 43, 43 (esgotado), 45 / 46". Usamos
   37, 38, 40, 41, 42 (esgotado), 43, 44 (esgotado), 45, 46, para corrigir a ordem e o 43 duplicado.
+- Desktop travado em 1024px, com só uma miniatura na galeria (a da cor escolhida; as 5 do Figma eram a
+  mesma foto repetida) e com as miniaturas das cores em 72px. A etiqueta continua com 18px, a 6px do canto (decidido em 04/12/2026).
 - 6 cores, só a azul com a etiqueta, e a PDP começa na laranja (decidido em 04/12/2026). Para trocar a
   cor com etiqueta, mude `elegivel` em `CORES`, no `app.js`.
 - Laranja, amarelo e verde vêm do Figma. Azul (059241-18), preto (059241-ID) e verde-limão
@@ -71,7 +72,8 @@ Escolhas já feitas para este protótipo, que valem mesmo se o Figma disser outr
 - O cupom marcado continua marcado ao trocar de cor: some nas cores sem etiqueta e volta aplicado na
   azul.
 - A foto grande da cor verde não existe no Figma: usamos a mesma imagem da miniatura.
-- Não estão no Figma e foram criados no padrão do site: a dica da etiqueta, o erro de tamanho, o
+- A etiqueta não tem dica (tooltip): ela é só visual, como no Figma (decidido em 04/12/2026).
+- Não estão no Figma e foram criados no padrão do site: o erro de tamanho, o
   tamanho selecionado (borda preta) e a tela do carrinho (sem campo de cupom).
 - Nomes das cores no carrinho (Laranja, Amarelo, Verde, Azul, Preto, Verde-limão) foram inventados.
 - O desktop mantém do Figma a migalha "Feminino › Roupas › Tops" e a descrição do top Nike Swoosh,

@@ -134,17 +134,8 @@ u { text-underline-position: from-font; }
 .cores__miniatura img { width: 100%; height: 100%; object-fit: cover; }
 .cores__miniatura--sel::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--n9); border-radius: 4px; }
 .cores__miniatura:focus-visible { outline: 2px solid var(--preto); outline-offset: 2px; }
-/* Selo: ícone de 18px a 6px do topo e da direita; área de toque maior, invisível */
-.cores__selo { position: absolute; top: -1px; right: -1px; width: 32px; height: 32px; display: flex; align-items: flex-start; justify-content: flex-end; padding: 7px 7px 0 0; }
-.dica {
-  position: absolute; z-index: 5; top: 104px; right: -8px; width: max-content; max-width: 200px;
-  background: var(--preto); color: var(--branco); font-size: 12px; line-height: 1.5;
-  padding: 8px 12px; border-radius: 4px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-}
-.dica::before { content: ""; position: absolute; top: -6px; right: 16px; border: 6px solid transparent; border-top: 0; border-bottom-color: var(--preto); }
-/* Miniaturas na 1ª coluna (3 por fileira): a dica abre para a direita, para não sair da tela */
-.cores__item:nth-child(3n+1) .dica { right: auto; left: 0; }
-.cores__item:nth-child(3n+1) .dica::before { right: auto; left: 74px; }
+/* Selo: ícone de 18px a 6px do topo e da direita. Só visual: o clique passa para a miniatura */
+.cores__selo { position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; pointer-events: none; }
 
 /* ---------- Tamanhos (PDP/Size) ---------- */
 .tamanhos { display: flex; flex-direction: column; gap: 24px; }
@@ -187,13 +178,12 @@ span.cta { cursor: default; }
 .pdp-m__compra { padding: 0 16px; display: flex; flex-direction: column; gap: 32px; }
 
 /* ---------- PDP desktop ---------- */
-.pdp-d { max-width: 1440px; margin: 0 auto; padding: 40px; flex-direction: column; gap: 40px; }
+.pdp-d { margin: 0 auto; padding: 40px; flex-direction: column; gap: 40px; }
 .migalhas { display: flex; gap: 8px; align-items: center; font-size: 16px; color: var(--n6); }
 .migalhas img { margin-right: 8px; }
 .pdp-d__container { display: flex; gap: 32px; align-items: flex-start; }
 .galeria { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: flex-start; }
-.galeria__minis { display: flex; flex-direction: column; gap: 8px; }
-.galeria__mini { width: 64px; height: 64px; border-radius: 4px; overflow: hidden; background: var(--n2); }
+.galeria__mini { flex: none; width: 64px; height: 64px; border-radius: 4px; overflow: hidden; background: var(--n2); }
 .galeria__mini img { width: 100%; height: 100%; object-fit: cover; }
 .galeria__principal { position: relative; flex: 1; min-width: 0; }
 .galeria__foto { width: 100%; height: 460px; object-fit: contain; border-radius: 8px; background: var(--n2); }
@@ -251,4 +241,12 @@ span.cta { cursor: default; }
   .cab-m, .pdp-m, .so-m { display: none; }
   .cab-d, .so-d { display: block; }
   .pdp-d { display: flex; }
+}
+
+/* ---------- Desktop travado em 1024px (decisão do Wilson) ---------- */
+@media (min-width: 1024px) {
+  .tela--site { max-width: 1024px; margin: 0 auto; }
+
+  /* Miniaturas das cores com 72px (4 por fileira); a etiqueta mantém 18px, a 6px do canto */
+  .cores__item, .cores__miniatura { width: 72px; height: 72px; }
 }

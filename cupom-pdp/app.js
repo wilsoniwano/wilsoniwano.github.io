@@ -1,7 +1,7 @@
 /* Protótipo · Cupom na PDP (responsivo)
  *
  * Fluxo: Instruções → PDP → Carrinho → Fim.
- * Na PDP funcionam: checkbox do cupom, troca de cor, etiqueta verde das cores (dica),
+ * Na PDP funcionam: checkbox do cupom, troca de cor (a etiqueta verde é só visual),
  * escolha de tamanho e "Adicionar ao carrinho". O resto é inerte.
  * Para quem modera: os eventos do teste ficam em window.prototipoEventos (e no console).
  */
@@ -52,7 +52,7 @@
 
   var estado;
   function estadoInicial() {
-    return { cor: 'laranja', cupomMarcado: false, tamanho: null, erroTamanho: false, dica: null };
+    return { cor: 'laranja', cupomMarcado: false, tamanho: null, erroTamanho: false };
   }
 
   /* Helpers */
@@ -137,15 +137,13 @@
   function blocoCores() {
     return '<div class="cores">' + CORES.map(function (c) {
       var sel = c.id === estado.cor;
-      var dica = estado.dica === c.id;
       return '' +
         '<div class="cores__item">' +
           '<button type="button" class="cores__miniatura' + (sel ? ' cores__miniatura--sel' : '') + '" data-acao="cor" data-cor="' + c.id + '" aria-label="Cor ' + c.nome + '" aria-pressed="' + sel + '">' +
             img(c.mini, 96, 96) +
           '</button>' +
           (c.elegivel
-            ? '<button type="button" class="cores__selo" data-acao="dica" data-cor="' + c.id + '" aria-label="Sobre a etiqueta">' + img('assets/selo-cupom.svg', 18, 18) + '</button>' +
-              (dica ? '<div class="dica" role="tooltip">Cupom ' + CUPOM + ' válido nesta cor</div>' : '')
+            ? '<span class="cores__selo">' + img('assets/selo-cupom.svg', 18, 18) + '</span>'
             : '') +
         '</div>';
     }).join('') + '</div>';
@@ -197,11 +195,10 @@
 
   function galeriaDesktop() {
     var c = cor();
-    var miniaturas = '';
-    for (var i = 0; i < 5; i++) miniaturas += '<span class="galeria__mini">' + img(c.foto, 64, 64) + '</span>';
+    /* Só uma miniatura na galeria: as 5 do Figma seriam a mesma foto repetida (decisão do Wilson) */
     return '' +
       '<div class="galeria">' +
-        '<div class="galeria__minis">' + miniaturas + '</div>' +
+        '<span class="galeria__mini">' + img(c.foto, 64, 64) + '</span>' +
         '<div class="galeria__principal">' +
           img(c.foto, 460, 460, 'galeria__foto') +
           '<span class="botao-redondo galeria__personalizar"><span class="icone-personalizar">' + img('assets/icon-personalizar-traco.svg', 12, 12) + '</span></span>' +
@@ -286,34 +283,23 @@
     },
     cupom: function () {
       estado.cupomMarcado = !estado.cupomMarcado;
-      estado.dica = null;
       renderizarPdp();
       registrar(estado.cupomMarcado ? 'marcou_cupom' : 'desmarcou_cupom', { cor: estado.cor });
     },
     cor: function (alvo) {
       var nova = alvo.getAttribute('data-cor');
-      estado.dica = null;
-      if (nova === estado.cor) { renderizarPdp(); return; }
+      if (nova === estado.cor) return;
       estado.cor = nova;
       renderizarPdp();
       registrar('escolheu_cor', { cor: nova, elegivel: cor().elegivel, cupom_marcado: estado.cupomMarcado });
     },
-    dica: function (alvo) {
-      var c = alvo.getAttribute('data-cor');
-      var abrir = estado.dica !== c;
-      estado.dica = abrir ? c : null;
-      renderizarPdp();
-      if (abrir) registrar('abriu_dica_etiqueta', { cor: c });
-    },
     tamanho: function (alvo) {
       estado.tamanho = alvo.getAttribute('data-tamanho');
       estado.erroTamanho = false;
-      estado.dica = null;
       renderizarPdp();
       registrar('escolheu_tamanho', { tamanho: estado.tamanho });
     },
     adicionar: function () {
-      estado.dica = null;
       if (!estado.tamanho) {
         estado.erroTamanho = true;
         renderizarPdp();
@@ -342,16 +328,8 @@
 
   document.addEventListener('click', function (e) {
     var alvo = e.target.closest('[data-acao]');
-    if (!alvo) {
-      /* Clique fora fecha a dica da etiqueta */
-      if (estado && estado.dica) { estado.dica = null; renderizarPdp(); }
-      return;
-    }
+    if (!alvo) return;
     var acao = acoes[alvo.getAttribute('data-acao')];
     if (acao) acao(alvo);
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && estado && estado.dica) { estado.dica = null; renderizarPdp(); }
   });
 })();
