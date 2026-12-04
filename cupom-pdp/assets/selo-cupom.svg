@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Group 3">
+<g id="path">
+<use xlink:href="#stroke0_0_207" fill="white"/>
+<mask id="stroke1_0_207" maskUnits="userSpaceOnUse" x="0" y="6.67572e-06" width="18" height="18" fill="black">
+<rect fill="white" y="6.67572e-06" width="18" height="18"/>
+<use xlink:href="#stroke0_0_207"/>
+</mask>
+<path d="M2 2H8.09024L15.3791 9.28881C16.207 10.1167 16.207 11.456 15.3791 12.2839L12.2839 15.3791C11.456 16.207 10.1167 16.207 9.28881 15.3791L2 8.09024V2Z" stroke-width="4" stroke-miterlimit="10" stroke="white" mask="url(#stroke1_0_207)"/>
+</g>
+<g id="glifos/nike/system/tag">
+<g id="path_2">
+<path d="M6.40491 4.32746C5.25756 4.32746 4.32746 5.25757 4.32746 6.40492C4.32746 7.55226 5.25756 8.48237 6.40491 8.48237C7.55226 8.48237 8.48237 7.55226 8.48237 6.40492C8.48237 5.25757 7.55226 4.32746 6.40491 4.32746ZM5.36618 6.40492C5.36618 5.83124 5.83124 5.36619 6.40491 5.36619C6.97858 5.36619 7.44364 5.83124 7.44364 6.40492C7.44364 6.97859 6.97858 7.44365 6.40491 7.44365C5.83124 7.44365 5.36618 6.97859 5.36618 6.40492Z" fill-rule="evenodd" clip-rule="evenodd" fill="#15803D"/>
+<path d="M2.25 2.25001V8.12274L9.2785 15.1512C10.0769 15.9496 11.3683 15.9496 12.1666 15.1512L15.1512 12.1666C15.9496 11.3683 15.9496 10.0769 15.1512 9.2785L8.12273 2.25001H2.25ZM3.28873 7.69248V3.28873H7.69248L14.4167 10.013C14.8095 10.4057 14.8095 11.0394 14.4167 11.4321L11.4321 14.4167C11.0394 14.8095 10.4057 14.8095 10.013 14.4167L3.28873 7.69248Z" fill-rule="evenodd" clip-rule="evenodd" fill="#15803D"/>
+</g>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_207" d="M2 2V8.09024L9.28881 15.3791C10.1167 16.207 11.456 16.207 12.2839 15.3791L15.3791 12.2839C16.207 11.456 16.207 10.1167 15.3791 9.28881L8.09024 2H2Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</defs>
+</svg>

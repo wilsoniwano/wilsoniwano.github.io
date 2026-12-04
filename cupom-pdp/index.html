@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="robots" content="noindex" />
+  <title>Protótipo · Cupom na PDP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===================== Instruções ===================== -->
+  <main class="tela tela--instrucoes" data-tela="instrucoes">
+    <div class="instrucoes">
+      <p class="instrucoes__selo">Teste de usabilidade</p>
+      <h1 class="instrucoes__titulo">Antes de começar</h1>
+
+      <p class="instrucoes__texto">
+        Obrigado por participar! Você vai usar um protótipo de uma loja on-line.
+        Não estamos avaliando você, e sim o site. Não existe resposta certa ou errada.
+      </p>
+
+      <section class="instrucoes__bloco">
+        <h2 class="instrucoes__subtitulo">Cenário</h2>
+        <p class="instrucoes__texto">
+          Você está procurando um tênis novo para correr e encontrou o
+          Tênis Nike Vomero Plus no site da Nike.
+        </p>
+      </section>
+
+      <section class="instrucoes__bloco">
+        <h2 class="instrucoes__subtitulo">Sua tarefa</h2>
+        <p class="instrucoes__texto">
+          Você quer comprar este tênis no tamanho 41, pagando o menor preço possível.
+          Coloque-o no carrinho do jeito que achar melhor.
+          Quando achar que terminou, avise a pessoa que está conduzindo o teste.
+        </p>
+      </section>
+
+      <section class="instrucoes__bloco">
+        <h2 class="instrucoes__subtitulo">Lembre-se</h2>
+        <ul class="instrucoes__lista">
+          <li>Este é um protótipo: nem tudo na tela funciona.</li>
+          <li>Pense em voz alta: conte o que está vendo, procurando e esperando.</li>
+          <li>Nenhuma compra é feita de verdade.</li>
+        </ul>
+      </section>
+
+      <button type="button" class="botao botao--primario botao--grande instrucoes__botao" data-acao="comecar">
+        Começar
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================== PDP (gerada por JS) ===================== -->
+  <main class="tela tela--site" data-tela="pdp" hidden></main>
+
+  <!-- ===================== Carrinho (gerado por JS) ===================== -->
+  <main class="tela tela--site" data-tela="carrinho" hidden></main>
+
+  <!-- ===================== Fim ===================== -->
+  <main class="tela tela--instrucoes" data-tela="fim" hidden>
+    <div class="instrucoes instrucoes--centro">
+      <h1 class="instrucoes__titulo">Fim da tarefa</h1>
+      <p class="instrucoes__texto">Obrigado! Avise a pessoa que está conduzindo o teste.</p>
+      <button type="button" class="botao botao--secundario" data-acao="reiniciar">Reiniciar protótipo</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
